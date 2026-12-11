@@ -180,3 +180,11 @@ CI состоит из четырёх независимых workflow. Все о
 # Download the release build of the latest run
 gh run download --name app-Release --dir ..\from-ci
 ```
+
+## Работа с AI-агентом
+
+- правила репозитория описаны в AGENTS.md
+- канонические скиллы лежат в .agents/skills/ (с редиректами в .claude/skills/ и .opencode/commands/)
+- изменения проверяются скиллом /code-review (.agents/skills/code-review/SKILL.md)
+- оформляются в коммит скиллом /smart-commit (.agents/skills/smart-commit/SKILL.md)
+- доставляются в master через Pull Request скиллом /create-pr (.agents/skills/create-pr/SKILL.md).
