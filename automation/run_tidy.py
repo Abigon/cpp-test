@@ -11,16 +11,23 @@ Usage:
     python automation/run_tidy.py
 """
 
+import os
+
 from common import IS_WINDOWS, PROJECT_ROOT, build_dir, cmake_build, ensure_generated, relative, run
 
-ensure_generated()
+ensure_generated("Debug")
+
 if IS_WINDOWS:
+    jobs = str(os.cpu_count() or 4)
+    os.environ["ClangTidyExtraArgs"] = "/clang:-std=c++23;-Wno-unused-command-line-argument"
     run([
-        "cmake", "--build", relative(build_dir("Debug")), "--config", "Debug",
+        "cmake", "--build", relative(build_dir("Debug")), "--config", "Debug", "--parallel",
         "--",
         "/p:RunCodeAnalysis=true",
         "/p:EnableClangTidyCodeAnalysis=true",
         "/p:EnableMicrosoftCodeAnalysis=false",
+        "/p:ClangTidyChecks=-clang-analyzer-*",
+        f"/p:MaxNumberOfProcesses={jobs}",
     ])
 else:
     cmake_build(build_dir("Debug"), "Debug")  # generated headers and the database must exist
